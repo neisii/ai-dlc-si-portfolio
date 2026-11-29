@@ -311,33 +311,33 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-family: v
     <div class="cap-grid">
       <div class="cap-card lead-card">
         <span class="num">화면 구현</span>
-        <div class="metric">34화면 <small>1개월 단축</small></div>
-        <p>11월 일정분까지 10월 완료 · 조회 위주, 상태 변경 3~4개</p>
+        <div class="metric">34개 화면 <small>구현 1개월 단축</small></div>
+        <p>11월 예정분까지 10월에 구현 · 대부분 조회 화면, 상태 변경 버튼 3~4개</p>
       </div>
       <div class="cap-card">
         <span class="num">개발 체계</span>
         <div class="metric">13 → 27 → 31</div>
-        <p>규칙 13 · 스킬 27 · 도구 31 · 코드 약 2.4만 줄(Claude 공동)</p>
+        <p>규칙 문서 13 · 스킬 27 · 도구 31 · 코드 약 2.4만 줄(Claude와 공동 작성)</p>
       </div>
       <div class="cap-card">
         <span class="num">세션 운영</span>
         <div class="metric">7 <small>역할 세션</small></div>
-        <p>결정·규칙·도구 제작 권한을 각 1개 세션으로</p>
+        <p>결정·규칙 수정·도구 제작 권한을 각각 한 세션으로 · 구현 세션은 프로젝트별로 따로</p>
       </div>
       <div class="cap-card">
         <span class="num">시나리오 검증</span>
         <div class="metric">26 / 34</div>
-        <p>코드 대조 · 데이터셋·Stub · Playwright · 미검증분 인계</p>
+        <p>코드 대조 · 데이터셋·Stub · Playwright · 남은 8개는 구현까지 마쳐 인계</p>
       </div>
       <div class="cap-card">
         <span class="num">상시 점검</span>
         <div class="metric">10분 <small>주기</small></div>
-        <p>긴급 항목만 표시 · 약 40시간 254회</p>
+        <p>긴급 항목만 표시 · 기록이 남은 약 40시간 동안 254회</p>
       </div>
       <div class="cap-card">
         <span class="num">인계 문서</span>
         <div class="metric">52 <small>편</small></div>
-        <p>화면 30 · 정책 22 · 불일치 12건 별첨</p>
+        <p>화면 30 · 정책 22 · 구현 기준이 바뀐 흐름과 이유를 남김</p>
       </div>
       <div class="cap-card">
         <span class="num">팀 도구</span>
@@ -398,7 +398,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-family: v
         <div class="tl-card">
           <span class="period">07</span>
           <h3>투입</h3>
-          <p>설계 문서 신뢰도 낮음 · 레거시 혼재</p>
+          <p>기존·새 설계의 대응 관계 미정의 · 문서마다 작성 시점이 다름</p>
         </div>
         <div class="tl-card">
           <span class="period">08</span>
@@ -457,12 +457,12 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-family: v
       <span class="step">완료 보고</span>
     </div>
 
-    <p class="section-label">Role Sessions</p>
+    <p class="section-label">Sessions</p>
     <div class="roles">
       <div class="role"><span class="rname">qa-master</span><p>결정권</p></div>
       <div class="role"><span class="rname">ai-rule-master</span><p>규칙 수정</p></div>
       <div class="role"><span class="rname">skill-gen-master</span><p>도구 제작</p></div>
-      <div class="role"><span class="rname">*-developer</span><p>서비스별 구현</p></div>
+      <div class="role"><span class="rname">*-developer</span><p>프로젝트별 구현</p></div>
     </div>
     <p class="open-note"><b>공개판 harness-naroo</b> — 이 체계에서 사업에 묶이지 않은 핵심을 익명화해 추린 Claude Code 플러그인 · 2026.11 공개 · Apache-2.0 · <a href="https://github.com/neisii/harness-naroo" target="_blank" rel="noopener">github.com/neisii/harness-naroo</a></p>
   </div>
@@ -483,22 +483,22 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-family: v
           <ol>
             <li><b>A</b>일치 → 수행</li>
             <li><b>B</b>불일치 → 정정 후 수행</li>
-            <li><b>C</b>미구현 → 제외</li>
+            <li><b>C</b>미구현 → 11월분 구현 때 일괄 처리</li>
             <li><b>D</b>소관 외 → 제외</li>
             <li><b>E</b>데이터 필요 → 데이터셋·Stub</li>
           </ol>
         </div>
         <div class="case-text">
-          <div class="blk"><span class="blabel">Context</span><p>원본 그대로 검증 불가 · 직접 고친 4화면 83건도 코드 대조 후 11건 제외, 9건 신규 · 화면당 체감 약 1시간 · E2E 수준</p></div>
+          <div class="blk"><span class="blabel">Context</span><p>PMS 개발 완료 = 화면 시나리오 전부 통과 · 원본은 그대로 수행할 수 없는 항목이 많음 · 직접 고친 4화면 83건도 코드 대조 후 11건 제외, 9건 신규 · 업무 흐름 단위(E2E 수준)</p></div>
           <div class="blk"><span class="blabel">Approach</span><p>코드 기준 대조 · A~E 분류 · 이전 결과 승계 · 데이터셋·Stub 구성</p></div>
-          <div class="blk"><span class="blabel">Outcome</span><p>파이프라인 구축 · 야간 일괄 검증 · 26/34화면</p></div>
+          <div class="blk"><span class="blabel">Outcome</span><p>파이프라인 구축 · 퇴근 후 일괄 검증, 다음 날 오전 결과 · 26/34화면 검증 결과 산출</p></div>
         </div>
       </div>
     </article>
 
     <article class="case">
       <div class="case-head"><span class="badge ink">CASE 02</span><span class="badge outline">INCIDENT</span></div>
-      <h3 class="case-title">세션 정체 재발 방지</h3>
+      <h3 class="case-title">세션 정체 대책</h3>
       <div class="case-body">
         <div class="case-visual">
           <span class="vlabel">Stalled</span>
@@ -511,15 +511,15 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-family: v
         </div>
         <div class="case-text">
           <div class="blk"><span class="blabel">Context</span><p>질의 대기로 정체 · 상태 값 정상 표시 · 경보 미발생</p></div>
-          <div class="blk"><span class="blabel">Approach</span><p>원인별 3단계 대응</p></div>
-          <div class="blk"><span class="blabel">Outcome</span><p>재발 방지 · 기존 경고 결함 발견·수정</p></div>
+          <div class="blk"><span class="blabel">Approach</span><p>원인별 대책 3가지</p></div>
+          <div class="blk"><span class="blabel">Outcome</span><p>재발 방지 대책 적용 · 기존 경고 결함 발견·수정</p></div>
         </div>
       </div>
     </article>
 
     <article class="case">
       <div class="case-head"><span class="badge ink">CASE 03</span><span class="badge outline">BOTTLENECK</span></div>
-      <h3 class="case-title">결정 세션 병목 해소</h3>
+      <h3 class="case-title">결정 세션 병목 완화</h3>
       <div class="case-body">
         <div class="case-visual">
           <span class="vlabel">Patrol</span>
@@ -529,7 +529,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-family: v
         <div class="case-text">
           <div class="blk"><span class="blabel">Context</span><p>결정 세션에 판단·점검·집계·도구 제작 집중</p></div>
           <div class="blk"><span class="blabel">Approach</span><p>기계적 업무 자동화 · 도구 제작 전담 세션 분리</p></div>
-          <div class="blk"><span class="blabel">Outcome</span><p>긴급 항목만 확인 · 중복 26% 정리</p></div>
+          <div class="blk"><span class="blabel">Outcome</span><p>병목 완화 · 사람과 결정 세션은 긴급 항목만 확인</p></div>
         </div>
       </div>
     </article>
@@ -547,16 +547,16 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-family: v
           <span class="vnote">생성기 5종 → 1종 통합</span>
         </div>
         <div class="case-text">
-          <div class="blk"><span class="blabel">Context</span><p>타 담당 소스 직접 열람 시도 · 문의 시 작업 중단</p></div>
+          <div class="blk"><span class="blabel">Context</span><p>담당 밖 소스 직접 열람 시도 · 문의를 받은 세션의 작업 중단</p></div>
           <div class="blk"><span class="blabel">Approach</span><p>API 명세 자동 생성 · 조회 순서 규정</p></div>
-          <div class="blk"><span class="blabel">Outcome</span><p>문의 축소 · Swagger 대체</p></div>
+          <div class="blk"><span class="blabel">Outcome</span><p>세션 간 협업 절차 간소화 · 사람도 Swagger 대신 같은 명세로 확인</p></div>
         </div>
       </div>
     </article>
 
     <article class="case">
       <div class="case-head"><span class="badge ink">CASE 05</span><span class="badge outline">DOMAIN</span></div>
-      <h3 class="case-title">비공지 변경 탐지 · 인계 통합</h3>
+      <h3 class="case-title">변경 추적 · 인계 통합</h3>
       <div class="case-body">
         <div class="case-visual">
           <span class="vlabel">Consolidated</span>
@@ -564,9 +564,9 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-family: v
           <span class="vnote">화면 · 정책 문서</span>
         </div>
         <div class="case-text">
-          <div class="blk"><span class="blabel">Context</span><p>공통코드 비공지 변경 · 라벨 미표시 결함 반복</p></div>
-          <div class="blk"><span class="blabel">Approach</span><p>스냅샷 차이 자동 요약 · 화면·정책 단위 통합</p></div>
-          <div class="blk"><span class="blabel">Outcome</span><p>변경 조기 인지 · 통합 문서 52편</p></div>
+          <div class="blk"><span class="blabel">Context</span><p>공통코드가 결정 문서 없이 바뀜 · 테이블 명세는 변경을 셀 색으로만 표시해 매번 직접 대조</p></div>
+          <div class="blk"><span class="blabel">Approach</span><p>열람용 구조로 변환·직전 대비 변경 요약(스킬) · 화면·정책 단위 통합</p></div>
+          <div class="blk"><span class="blabel">Outcome</span><p>변경 바로 확인 · 문서 값과 DB 값이 다른 3건 정리 · 인계 문서 52편</p></div>
         </div>
       </div>
     </article>
@@ -595,8 +595,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-family: v
         <span class="vnote">팀 사용 중</span>
       </div>
       <div class="case-text">
-        <div class="blk"><span class="blabel">Context</span><p>기존 앱: 복수 커밋 중 마지막 1건만 추출</p></div>
-        <div class="blk"><span class="blabel">Outcome</span><p>복수 커밋 합산 · 누락 구현체 탐지 · 테스트·CI·릴리스</p>
+        <div class="blk"><span class="blabel">Context</span><p>기존 앱: 여러 커밋 중 마지막 커밋의 변경 파일만 추출</p></div>
+        <div class="blk"><span class="blabel">Outcome</span><p>여러 커밋의 변경·삭제 대상 합산 · CQRS 의존 구현체 누락 탐지 · 테스트·CI·릴리스</p>
           <div class="chips">
             <span class="chip">Electron</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vitest</span><span class="chip">Playwright</span><span class="chip">GitHub Actions</span>
           </div>
@@ -630,7 +630,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-family: v
           <li>인지 부담 증가 <span class="arrow">→</span> 자동화·알림</li>
           <li>입력 품질 의존 <span class="arrow">→</span> 사전 대조</li>
           <li>규칙의 한계 <span class="arrow">→</span> 계층 분리</li>
-          <li>정체 판별 곤란 <span class="arrow">→</span> 3단계 대응</li>
+          <li>정체 판별 곤란 <span class="arrow">→</span> 원인별 대책 3가지</li>
           <li>기준값 중복 <span class="arrow">→</span> 단일 출처화</li>
           <li>토큰·모델 제약 <span class="arrow">→</span> 모델 고정</li>
           <li>외부 강제 요건 <span class="arrow">→</span> 브랜치 분리</li>
