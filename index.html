@@ -88,6 +88,10 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2)
 }
 .hero-contact .key { color: var(--ink-3); margin-right: 6px; }
 .hero-contact a { color: inherit; text-decoration: none; }
+.contact-copy { appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.contact-copy:hover { color: var(--ink); }
+.contact-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 12px); max-width: calc(100% - 40px); padding: 11px 16px; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.6; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50; }
+.contact-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 .cover-photo { width: 120px; height: 120px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 0 auto 18px; }
 .cover-photo img { image-rendering: pixelated; width: 72px; height: auto; }
@@ -297,7 +301,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-family: v
 
     <div class="hero-contact">
       <a href="https://github.com/neisii" target="_blank"><span class="key">GitHub</span>github.com/neisii</a>
-      <span><span class="key">Email</span>neisii@outlook.com</span>
+      <button type="button" class="contact-copy" data-contact data-u="bmVpc2lp" data-d="b3V0bG9vay5jb20="><span class="key">Email</span>메일 주소 복사</button>
     </div>
   </div>
 </section>
@@ -681,5 +685,32 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-family: v
   <div class="wrap">BAEK Gahui · Backend Engineer · github.com/neisii</div>
 </footer>
 
+<script>
+// 메일 주소는 HTML에 그대로 두지 않는다(수집봇 대비). 누를 때 base64 조각을 조립해 복사하고 알림을 띄운다.
+(() => {
+  let toast, timer;
+  const show = (text) => {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'contact-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), 4000);
+  };
+  const decode = (s) => { try { return atob(s || ''); } catch { return ''; } };
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-contact]');
+    if (!button) return;
+    const address = `${decode(button.dataset.u)}@${decode(button.dataset.d)}`;
+    try { await navigator.clipboard.writeText(address); show(`메일 주소를 복사했어요: ${address}`); }
+    catch { show(`메일 주소: ${address}`); }
+  });
+})();
+</script>
 </body>
 </html>
